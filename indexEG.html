@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rutina de Hipertrofia · 5 días</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+  :root{
+    --ink:#05090f;
+    --steel:#0a1019;
+    --blue:#1f6f8b;
+    --blue-bright:#3a95b8;
+    --cyan:#5fb7d4;
+    --line:#13202c;
+    --paper:#070d14;
+    --card:#0b131c;
+    --card-hi:#11202c40;
+    --text:#cfdae2;
+    --muted:#6f8698;
+    --white:#f0f6fa;
+    --warn:#e0a94a;
+    --good:#3fb98f;
+    --neon:#3a95b8;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    background:var(--ink);
+    color:var(--text);
+    line-height:1.6;
+    position:relative;
+    padding:0 0 80px;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* Haz de luz diagonal + glow atmosférico (estilo Rutina OG) */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(900px 480px at 82% -6%, rgba(58,149,184,.22), transparent 55%),
+      radial-gradient(600px 420px at 8% 8%, rgba(31,111,139,.10), transparent 55%);
+  }
+  /* El haz diagonal (reflector) */
+  body::after{
+    content:"";position:fixed;top:-20%;right:-5%;width:70%;height:90%;z-index:0;
+    pointer-events:none;transform:rotate(22deg);transform-origin:top right;
+    background:linear-gradient(105deg, transparent 0%, rgba(95,183,212,.07) 38%, rgba(120,200,225,.11) 50%, rgba(95,183,212,.05) 62%, transparent 100%);
+    filter:blur(26px);
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px;position:relative;z-index:1;}
+  header{position:relative;z-index:1;}
+
+  /* HERO */
+  header{
+    position:relative;
+    max-width:860px;margin:0 auto;
+    padding:70px 20px 40px;
+    text-align:left;
+  }
+  .eyebrow{
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--muted);
+    font-weight:500;
+    font-size:.74rem;
+    margin-bottom:22px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+  }
+  .eyebrow .sl{color:var(--blue-bright);margin-right:6px;}
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(2.6rem,11vw,3.9rem);
+    line-height:1.0;
+    color:var(--white);
+    letter-spacing:-.03em;
+  }
+  h1 span{color:var(--blue-bright);font-weight:500;}
+  .sub{
+    margin-top:14px;
+    color:var(--muted);
+    font-size:1.1rem;
+    font-weight:400;
+    max-width:30ch;
+  }
+  .profile-pills{
+    display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;
+  }
+  .pill{
+    font-weight:400;
+    font-size:.95rem;
+    background:rgba(255,255,255,.015);
+    border:1px solid var(--line);
+    color:var(--muted);
+    padding:11px 20px;border-radius:100px;
+    backdrop-filter:blur(4px);
+  }
+  .pill b{color:var(--white);font-weight:600;}
+
+  /* WEEK STRIP */
+  .week{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+    margin:36px 0 8px;
+  }
+  .day-chip{
+    font-weight:500;font-size:.95rem;
+    padding:14px 16px;border-radius:14px;
+    background:rgba(255,255,255,.012);border:1px solid var(--line);color:var(--text);
+    text-align:center;transition:all .2s;
+  }
+  .day-chip.on{
+    background:rgba(58,149,184,.07);
+    border-color:rgba(58,149,184,.35);color:var(--white);
+    box-shadow:0 0 22px rgba(58,149,184,.12), inset 0 0 0 1px rgba(58,149,184,.15);
+  }
+  .day-chip.off{color:var(--muted);opacity:.45;}
+
+  /* SECTION TITLES */
+  .sec-head{
+    display:flex;align-items:baseline;gap:14px;
+    margin:56px 0 22px;
+  }
+  .sec-num{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:500;font-size:.95rem;line-height:1;
+    color:var(--muted);letter-spacing:.04em;flex-shrink:0;
+  }
+  .sec-num::before{content:"/ ";color:var(--blue-bright);}
+  .sec-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;font-size:1.85rem;letter-spacing:-.025em;
+    color:var(--white);line-height:1.05;
+  }
+  .sec-sub{color:var(--muted);font-size:.98rem;margin-top:6px;font-weight:400;max-width:42ch;}
+
+  /* DAY CARD */
+  .day{
+    background:rgba(255,255,255,.012);
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+    margin-bottom:14px;
+    transition:border-color .2s;
+  }
+  .day:not(.collapsed){border-color:rgba(58,149,184,.3);}
+  .day-top{
+    display:flex;align-items:center;gap:16px;
+    padding:18px 20px;
+    cursor:pointer;
+    user-select:none;
+    transition:background .2s;
+  }
+  .day-top:hover{background:rgba(255,255,255,.02);}
+  .day-chevron{
+    margin-left:auto;
+    flex-shrink:0;
+    width:40px;height:40px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--blue-bright);
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.015);
+    transition:all .3s ease;
+    font-size:.85rem;
+  }
+  .day:not(.collapsed) .day-chevron{background:rgba(58,149,184,.12);border-color:transparent;}
+  .day-body{
+    display:grid;
+    grid-template-rows:1fr;
+    transition:grid-template-rows .3s ease;
+  }
+  .day-body>div{overflow:hidden;}
+  .day.collapsed .day-body{grid-template-rows:0fr;}
+  .day:not(.collapsed) .day-chevron{transform:rotate(90deg);}
+  .day-hint{
+    font-size:.72rem;color:var(--muted);font-weight:500;
+    letter-spacing:.03em;margin-top:2px;
+  }
+  /* WARMUP */
+  .warmup{
+    margin:16px 22px 4px;
+    background:rgba(72,195,255,.06);
+    border:1px solid rgba(72,195,255,.22);
+    border-radius:12px;padding:14px 16px;
+  }
+  .warmup-head{font-family:'Space Grotesk',sans-serif;
+    display:flex;align-items:center;gap:8px;margin-bottom:10px;
+    font-weight:600;
+    font-size:.95rem;letter-spacing:-.01em;color:var(--white);
+  }
+  .warmup-head .t{font-size:.8rem;color:var(--muted);font-weight:400;margin-left:auto;}
+  .warmup ol{list-style:none;counter-reset:w;display:grid;gap:6px;}
+  .warmup li{
+    counter-increment:w;position:relative;padding-left:26px;
+    font-size:.86rem;color:var(--text);line-height:1.45;
+  }
+  .warmup li::before{
+    content:counter(w);position:absolute;left:0;top:0;
+    width:18px;height:18px;border-radius:5px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:inherit;font-weight:700;font-size:.72rem;
+    color:var(--ink);background:var(--cyan);
+  }
+  .warmup li b{color:var(--white);}
+  /* CARDIO SELECTOR */
+  .cardio{margin:16px 22px 4px;}
+  .cardio-head{font-family:'Space Grotesk',sans-serif;
+    font-family:inherit;font-weight:600;
+    font-size:.95rem;letter-spacing:-.01em;color:var(--white);
+    margin-bottom:11px;display:flex;align-items:center;gap:8px;
+  }
+  .cardio-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .cardio-opt{
+    background:var(--card);border:1.5px solid var(--line);border-radius:12px;
+    padding:14px 10px;text-align:center;cursor:pointer;transition:all .18s;
+    display:flex;flex-direction:column;align-items:center;gap:8px;user-select:none;
+  }
+  .cardio-opt:hover{border-color:var(--blue-bright);background:var(--card-hi);}
+  .cardio-opt.sel{
+    border-color:var(--cyan);background:rgba(72,195,255,.1);
+    box-shadow:0 0 0 1px var(--cyan) inset;
+  }
+  .cardio-opt .ico{
+    width:46px;height:46px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+    background:var(--steel);border:1px solid var(--line);transition:all .18s;
+  }
+  .cardio-opt.sel .ico{background:linear-gradient(180deg,var(--blue),var(--blue-bright));border-color:transparent;}
+  .cardio-opt .lbl{font-family:inherit;font-weight:600;font-size:.88rem;color:var(--text);line-height:1.1;letter-spacing:.02em;}
+  .cardio-opt.sel .lbl{color:var(--white);}
+  .cardio-opt .chk{
+    font-size:.68rem;font-weight:700;color:var(--cyan);
+    opacity:0;transition:opacity .18s;height:.9em;
+  }
+  .cardio-opt.sel .chk{opacity:1;}
+  .cardio-note{
+    margin-top:8px;font-size:.78rem;color:var(--muted);
+    background:rgba(255,181,71,.07);border-left:2px solid var(--warn);
+    border-radius:0 8px 8px 0;padding:8px 10px;display:none;
+  }
+  .cardio-note.show{display:block;}
+  .cardio-note b{color:var(--warn);}
+
+  /* REGISTRO INTERACTIVO */
+  .ex-log{
+    border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;
+    background:var(--card);
+  }
+  .ex-log-head{
+    display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;
+    user-select:none;transition:background .18s;
+  }
+  .ex-log-head:hover{background:var(--card-hi);}
+  .ex-log-name{font-size:.92rem;color:var(--white);font-weight:500;flex:1;}
+  .ex-log-prog{
+    font-family:inherit;font-weight:600;font-size:.8rem;
+    color:var(--muted);letter-spacing:.03em;white-space:nowrap;
+  }
+  .ex-log-prog.done{color:var(--good);}
+  .ex-log-chev{color:var(--cyan);font-size:.8rem;transition:transform .25s;flex-shrink:0;}
+  .ex-log.open .ex-log-chev{transform:rotate(180deg);}
+  .ex-log-body{display:none;padding:0 14px 14px;}
+  .ex-log.open .ex-log-body{display:block;}
+  /* chips de series ya guardadas */
+  .set-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+  .set-chip{
+    font-family:inherit;font-weight:600;font-size:.82rem;
+    background:rgba(58,149,184,.12);border:1px solid var(--blue);color:var(--cyan);
+    border-radius:8px;padding:4px 10px;display:flex;align-items:center;gap:6px;
+  }
+  .set-chip .x{cursor:pointer;color:var(--muted);font-weight:700;font-size:.9rem;line-height:1;}
+  .set-chip .x:hover{color:var(--warn);}
+  /* stepper */
+  .stepper-wrap{
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;
+  }
+  .stepper-title{font-family:'Space Grotesk',sans-serif;
+    font-family:inherit;font-weight:700;text-transform:uppercase;
+    letter-spacing:.04em;color:var(--cyan);font-size:1rem;margin-bottom:14px;text-align:center;
+  }
+  .stepper-row{display:flex;gap:16px;justify-content:center;margin-bottom:16px;}
+  .stepper{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;max-width:140px;}
+  .stepper .cap{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;}
+  .stepper .ctrl{display:flex;align-items:center;gap:10px;}
+  .stepper .val{
+    font-family:inherit;font-weight:700;font-size:1.9rem;
+    color:var(--white);min-width:56px;text-align:center;line-height:1;
+  }
+  .stepper .val small{font-size:.9rem;color:var(--muted);font-weight:600;}
+  .step-btn{
+    width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);
+    background:var(--card-hi);color:var(--cyan);font-size:1.4rem;font-weight:700;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:all .12s;flex-shrink:0;line-height:1;-webkit-tap-highlight-color:transparent;
+  }
+  .step-btn:hover{border-color:var(--blue-bright);background:var(--blue);color:var(--white);}
+  .step-btn:active{transform:scale(.9);}
+  .stepper .fine{display:flex;gap:6px;}
+  .fine-btn{
+    font-family:inherit;font-weight:600;font-size:.72rem;
+    padding:3px 9px;border-radius:6px;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);color:var(--muted);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fine-btn:hover{border-color:var(--cyan);color:var(--cyan);}
+  .confirm-set{
+    width:100%;font-family:inherit;font-weight:700;
+    text-transform:uppercase;letter-spacing:.05em;font-size:1rem;
+    padding:12px;border-radius:10px;cursor:pointer;border:none;
+    background:linear-gradient(180deg,var(--blue),var(--blue-bright));color:var(--white);
+    transition:all .15s;-webkit-tap-highlight-color:transparent;
+  }
+  .confirm-set:hover{filter:brightness(1.1);}
+  .confirm-set:active{transform:scale(.98);}
+  .ex-log-complete{
+    text-align:center;padding:10px;color:var(--good);font-weight:600;font-size:.9rem;
+  }
+  .ex-log-complete .re{
+    display:inline-block;margin-left:8px;font-size:.78rem;color:var(--cyan);
+    cursor:pointer;text-decoration:underline;font-weight:500;
+  }
+  /* TARJETA DE EJERCICIO (dentro del día) */
+  .ex-cards{padding:6px 22px 4px;}
+  .exc{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    margin-bottom:10px;overflow:hidden;transition:border-color .2s;
+  }
+  .exc.open{border-color:var(--blue-bright);box-shadow:0 0 0 1px rgba(58,149,184,.25),0 8px 24px rgba(0,0,0,.3);}
+  .exc-head{
+    display:flex;align-items:center;gap:12px;padding:15px 16px;cursor:pointer;
+    user-select:none;transition:background .15s;
+  }
+  .exc-head:hover{background:var(--card-hi);}
+  .exc-main{flex:1;min-width:0;}
+  .exc-name{font-family:'Space Grotesk',sans-serif;font-size:1rem;color:var(--white);font-weight:600;line-height:1.25;letter-spacing:-.01em;}
+  .exc-meta{font-size:.8rem;color:var(--muted);margin-top:2px;font-weight:500;}
+  .exc-badge{
+    display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    padding:2px 7px;border-radius:5px;margin-left:4px;vertical-align:middle;white-space:nowrap;
+  }
+  .exc-badge.cyan{color:var(--cyan);background:rgba(95,183,212,.14);}
+  .exc-badge.good{color:var(--good);background:rgba(52,211,153,.14);}
+  .exc-badge.warn{color:var(--warn);background:rgba(251,191,36,.14);}
+  .exc-side{color:var(--cyan);font-weight:700;}
+  .exc-prog{
+    font-family:inherit;font-weight:700;font-size:1rem;
+    color:var(--muted);min-width:34px;text-align:center;flex-shrink:0;
+    background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:3px 0;
+  }
+  .exc-prog.done{color:var(--good);border-color:var(--good);background:rgba(52,211,153,.1);}
+  .exc-prog.soft{opacity:.5;border:none;background:none;}
+  .exc-chev{color:var(--blue-bright);font-size:.8rem;transition:transform .25s;flex-shrink:0;}
+  .exc.open .exc-chev{transform:rotate(180deg);}
+  .exc-body{
+    display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease;
+  }
+  .exc.open .exc-body{grid-template-rows:1fr;}
+  .exc-body>.exc-body-inner{overflow:hidden;min-height:0;}
+  .exc-body-inner{padding:0 16px 0;}
+  .exc.open .exc-body-inner{padding:0 16px 16px;}
+  .exc-tips{display:grid;gap:7px;margin-bottom:12px;}
+  .exc-tip{font-size:.85rem;line-height:1.4;padding:9px 12px;border-radius:9px;color:var(--text);}
+  .exc-tip.ok{background:rgba(52,211,153,.08);border-left:2.5px solid var(--good);border-radius:0 9px 9px 0;}
+  .exc-tip.no{background:rgba(251,191,36,.07);border-left:2.5px solid var(--warn);border-radius:0 9px 9px 0;}
+  .exc-tip b{color:var(--white);}
+  /* LISTA DE ESTIRAMIENTOS */
+  .stretch-list{display:grid;gap:10px;margin-bottom:4px;}
+  .stretch-item{
+    background:rgba(255,255,255,.015);border:1px solid var(--line);
+    border-radius:12px;padding:13px 14px;
+  }
+  .stretch-n{font-family:'Space Grotesk',sans-serif;
+    display:flex;align-items:center;gap:9px;
+    font-weight:600;font-size:.95rem;color:var(--white);margin-bottom:6px;letter-spacing:-.01em;
+  }
+  .stretch-num{
+    flex-shrink:0;width:23px;height:23px;border-radius:7px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.8rem;font-weight:700;color:var(--white);
+    background:linear-gradient(150deg,var(--blue-bright),var(--blue));
+  }
+  .stretch-how{font-size:.85rem;line-height:1.45;color:var(--text);margin-bottom:7px;}
+  .stretch-how b{color:var(--white);}
+  .stretch-safe{
+    font-size:.8rem;line-height:1.4;color:var(--muted);
+    background:rgba(52,211,153,.06);border-left:2px solid var(--good);
+    border-radius:0 7px 7px 0;padding:6px 9px;
+  }
+  .reg-start{
+    width:100%;font-family:inherit;font-weight:600;
+    font-size:.95rem;letter-spacing:-.01em;
+    padding:13px;border-radius:12px;cursor:pointer;
+    background:rgba(58,149,184,.08);border:1px solid rgba(58,149,184,.3);color:var(--cyan);
+    transition:all .15s;-webkit-tap-highlight-color:transparent;
+  }
+  .reg-start:hover{background:var(--blue);color:var(--white);border-color:transparent;}
+  /* RECORDATORIO SEMANAL */
+  .week-reminder{
+    display:none;position:sticky;top:0;z-index:50;
+    background:linear-gradient(90deg,var(--blue),var(--blue-bright));
+    padding:14px 18px;align-items:center;gap:14px;
+    box-shadow:0 4px 18px rgba(0,0,0,.35);
+  }
+  .week-reminder.show{display:flex;}
+  .week-reminder .wr-txt{flex:1;color:var(--white);font-size:.9rem;line-height:1.4;}
+  .week-reminder .wr-txt b{font-weight:700;}
+  .week-reminder .wr-exp{
+    font-family:inherit;font-weight:700;text-transform:uppercase;
+    letter-spacing:.04em;font-size:.86rem;cursor:pointer;white-space:nowrap;
+    background:var(--white);color:var(--blue);border:none;border-radius:100px;padding:9px 16px;
+  }
+  .week-reminder .wr-x{
+    cursor:pointer;color:rgba(255,255,255,.7);font-size:1.3rem;font-weight:700;
+    line-height:1;flex-shrink:0;
+  }
+  .week-reminder .wr-x:hover{color:var(--white);}
+  @media(max-width:560px){
+    .week-reminder{flex-wrap:wrap;}
+    .week-reminder .wr-txt{flex:1 1 100%;}
+    .cardio-opt .lbl{font-size:.78rem;}
+    .cardio-opt .ico{width:40px;height:40px;font-size:1.3rem;}
+    .stepper .val{font-size:1.6rem;}
+    .step-btn{width:38px;height:38px;}
+  }
+  .day-tag{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;font-size:.9rem;
+    color:var(--white);
+    background:linear-gradient(150deg,var(--blue-bright),var(--blue));
+    width:54px;height:54px;border-radius:15px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;letter-spacing:.06em;
+    box-shadow:0 6px 18px rgba(31,111,139,.35);
+  }
+  .day-name{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;font-size:1.28rem;letter-spacing:-.02em;
+    color:var(--white);line-height:1.1;
+  }
+  .day-focus{color:var(--muted);font-size:.8rem;font-weight:500;margin-top:3px;letter-spacing:.1em;text-transform:uppercase;}
+
+  table{width:100%;border-collapse:collapse;}
+  thead th{
+    font-family:inherit;
+    text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;
+    color:var(--muted);font-weight:600;
+    text-align:left;padding:12px 22px;
+    border-bottom:1px solid var(--line);
+  }
+  thead th.c{text-align:center;}
+  tbody td{padding:13px 22px;border-bottom:1px solid rgba(31,58,92,.5);font-size:.95rem;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:rgba(58,149,184,.06);}
+  .ex{color:var(--white);font-weight:500;}
+  .sets{text-align:center;font-family:inherit;font-weight:600;font-size:1.05rem;color:var(--cyan);white-space:nowrap;}
+  .rir{text-align:center;}
+  .rir b{
+    display:inline-block;min-width:44px;
+    font-family:inherit;font-weight:600;
+    padding:3px 8px;border-radius:6px;font-size:.9rem;
+    background:var(--card-hi);border:1px solid var(--line);color:var(--text);
+  }
+  .tag-post{
+    font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--cyan);background:rgba(72,195,255,.12);
+    padding:2px 7px;border-radius:5px;margin-left:8px;vertical-align:middle;
+  }
+
+  /* RIR BOX */
+  .rir-box{
+    background:linear-gradient(160deg,var(--card-hi),var(--card));
+    border:1px solid var(--blue);
+    border-radius:16px;padding:28px;margin-bottom:20px;
+    position:relative;overflow:hidden;
+  }
+  .rir-box::after{
+    content:"RIR";
+    position:absolute;right:-8px;bottom:-28px;
+    font-family:inherit;font-weight:700;
+    font-size:8rem;color:rgba(58,149,184,.08);letter-spacing:-.02em;
+  }
+  .rir-title{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;
+    font-size:1.35rem;color:var(--white);margin-bottom:6px;letter-spacing:-.02em;
+  }
+  .rir-def{color:var(--muted);margin-bottom:20px;max-width:60ch;}
+  .rir-scale{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1;}
+  .rir-item{
+    flex:1;min-width:150px;
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;
+  }
+  .rir-item .n{
+    font-family:inherit;font-weight:700;font-size:1.6rem;
+    color:var(--blue-bright);line-height:1;margin-bottom:6px;
+  }
+  .rir-item .d{font-size:.88rem;color:var(--text);}
+  .rir-note{
+    margin-top:18px;font-size:.9rem;color:var(--muted);
+    padding-top:16px;border-top:1px solid var(--line);position:relative;z-index:1;
+  }
+  .rir-note b{color:var(--cyan);}
+
+  /* RULES */
+  .rules{display:grid;gap:14px;}
+  .rule{
+    display:flex;gap:16px;align-items:flex-start;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;
+  }
+  .rule-ico{
+    flex-shrink:0;width:42px;height:42px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;
+    background:linear-gradient(180deg,var(--blue),var(--blue-bright));
+  }
+  .rule h4{font-family:'Space Grotesk',sans-serif;
+    font-family:inherit;font-weight:700;font-size:1.15rem;
+    letter-spacing:.02em;color:var(--white);margin-bottom:3px;
+  }
+  .rule p{font-size:.92rem;color:var(--muted);}
+  .rule p b{color:var(--text);}
+
+  /* TIPS */
+  .tip{
+    display:flex;gap:14px;align-items:flex-start;
+    border-left:3px solid var(--warn);
+    background:rgba(255,181,71,.06);
+    border-radius:0 12px 12px 0;
+    padding:16px 18px;margin-bottom:12px;
+  }
+  .tip.good{border-left-color:var(--good);background:rgba(63,209,139,.06);}
+  .tip.blue{border-left-color:var(--blue-bright);background:rgba(58,149,184,.07);}
+  .tip-ico{font-size:1.2rem;flex-shrink:0;line-height:1.4;}
+  .tip p{font-size:.92rem;color:var(--text);}
+  .tip p b{color:var(--white);}
+
+  /* DELTOID GRID */
+  .delt{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .delt-c{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;
+    text-align:center;
+  }
+  .delt-c .h{
+    font-family:inherit;font-weight:700;
+    color:var(--blue-bright);font-size:1.05rem;margin-bottom:6px;letter-spacing:.03em;
+  }
+  .delt-c .b{font-size:.82rem;color:var(--muted);}
+  .delt-c .freq{
+    display:inline-block;margin-top:8px;font-family:inherit;
+    font-weight:600;font-size:.78rem;color:var(--cyan);
+    background:rgba(72,195,255,.1);padding:2px 9px;border-radius:100px;letter-spacing:.05em;
+  }
+
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);}
+
+  /* LOG */
+  .log-day{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;margin-bottom:16px;
+  }
+  .log-day-head{
+    display:flex;align-items:center;gap:10px;
+    padding:14px 18px;background:linear-gradient(90deg,var(--card-hi),transparent);
+    border-bottom:1px solid var(--line);
+    cursor:pointer;user-select:none;transition:background .2s;
+  }
+  .log-day-head:hover{background:linear-gradient(90deg,var(--card-hi),rgba(58,149,184,.06));}
+  .log-chevron{
+    margin-left:auto;flex-shrink:0;width:28px;height:28px;border-radius:7px;
+    display:flex;align-items:center;justify-content:center;color:var(--cyan);
+    border:1px solid var(--line);background:var(--card);
+    transition:transform .3s ease;font-size:.85rem;
+  }
+  .log-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s ease;}
+  .log-body>div{overflow:hidden;}
+  .log-day.collapsed .log-day-head{border-bottom-color:transparent;}
+  .log-day.collapsed .log-body{grid-template-rows:0fr;}
+  .log-day.collapsed .log-chevron{transform:rotate(-90deg);}
+  .log-badge{
+    font-family:inherit;font-weight:700;font-size:.9rem;
+    color:var(--white);background:linear-gradient(180deg,var(--blue),var(--blue-bright));
+    width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .log-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.1rem;color:var(--white);letter-spacing:-.01em;}
+  .log-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table.log{width:100%;border-collapse:collapse;min-width:520px;}
+  table.log th{
+    font-family:inherit;text-transform:uppercase;letter-spacing:.06em;
+    font-size:.72rem;color:var(--muted);font-weight:600;padding:10px 8px;
+    border-bottom:1px solid var(--line);text-align:center;white-space:nowrap;
+  }
+  table.log th.ex-col{text-align:left;padding-left:18px;min-width:150px;position:sticky;left:0;background:var(--card);}
+  table.log td{padding:6px 6px;border-bottom:1px solid rgba(31,58,92,.5);}
+  table.log td.ex-col{
+    font-size:.86rem;color:var(--white);padding-left:18px;
+    position:sticky;left:0;background:var(--card);white-space:nowrap;
+  }
+  table.log tr:last-child td{border-bottom:none;}
+  table.log input{
+    width:56px;text-align:center;
+    background:var(--paper);border:1px solid var(--line);border-radius:6px;
+    color:var(--cyan);font-family:inherit;font-weight:600;font-size:.9rem;
+    padding:6px 4px;outline:none;transition:border-color .15s;
+  }
+  table.log input::placeholder{color:#3a5578;font-weight:500;}
+  table.log input:focus{border-color:var(--blue-bright);background:var(--steel);}
+  table.log input:not(:placeholder-shown){background:rgba(58,149,184,.1);border-color:var(--blue);}
+  .log-actions{display:flex;gap:10px;justify-content:flex-end;margin:18px 0 8px;flex-wrap:wrap;}
+  .log-btn{
+    font-family:inherit;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+    font-size:.82rem;cursor:pointer;padding:9px 18px;border-radius:100px;transition:all .2s;
+    background:var(--card-hi);border:1px solid var(--line);color:var(--text);
+  }
+  .log-btn:hover{border-color:var(--blue-bright);color:var(--white);}
+  .log-btn.clear:hover{border-color:var(--warn);color:var(--warn);}
+  .log-hint{font-size:.86rem;color:var(--muted);margin-bottom:18px;}
+  .log-hint b{color:var(--cyan);}
+  .saved-flag{
+    font-size:.78rem;color:var(--good);font-weight:600;
+    opacity:0;transition:opacity .3s;align-self:center;margin-right:auto;
+  }
+  .saved-flag.show{opacity:1;}
+
+  /* SAFARI GUIDE */
+  .safari-box{
+    background:linear-gradient(160deg,var(--card-hi),var(--card));
+    border:1px solid var(--blue);border-radius:16px;
+    padding:24px;margin:0 0 20px;
+  }
+  .safari-head{
+    display:flex;align-items:center;gap:10px;margin-bottom:16px;
+  }
+  .safari-head .ic{
+    width:34px;height:34px;border-radius:9px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+    background:linear-gradient(180deg,var(--blue),var(--blue-bright));
+  }
+  .safari-head h4{font-family:'Space Grotesk',sans-serif;
+    font-family:inherit;font-weight:700;
+    font-size:1.25rem;letter-spacing:.02em;color:var(--white);
+  }
+  .safari-steps{list-style:none;counter-reset:s;display:grid;gap:12px;}
+  .safari-steps li{
+    counter-increment:s;position:relative;padding-left:38px;
+    font-size:.92rem;color:var(--text);
+  }
+  .safari-steps li::before{
+    content:counter(s);position:absolute;left:0;top:-1px;
+    width:26px;height:26px;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:inherit;font-weight:700;font-size:.95rem;
+    color:var(--white);background:var(--blue);
+  }
+  .safari-steps li b{color:var(--white);}
+  .safari-steps li .key{color:var(--cyan);font-weight:600;}
+  .safari-warn{
+    margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+    display:grid;gap:8px;
+  }
+  .safari-warn .w{
+    font-size:.86rem;color:var(--muted);display:flex;gap:8px;align-items:flex-start;
+  }
+  .safari-warn .w .dot{color:var(--warn);flex-shrink:0;}
+  .safari-warn .w.ok .dot{color:var(--good);}
+  .safari-warn .w b{color:var(--text);}
+
+  @media(max-width:560px){
+    .delt{grid-template-columns:1fr;}
+    thead th:nth-child(1),tbody td:nth-child(1){padding-left:16px;}
+    .rir-item{min-width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="week-reminder" id="weekReminder">
+  <div class="wr-txt">📅 <b>Fin de semana</b> — ¿Exportar todo tu progreso de esta semana? Guarda pesos, reps y cardio como respaldo.</div>
+  <button class="wr-exp" onclick="document.getElementById('logContainer').scrollIntoView({behavior:'smooth'}); exportLog();">⬇ Exportar semana</button>
+  <span class="wr-x" onclick="dismissReminder()">✕</span>
+</div>
+
+<header>
+  <div class="eyebrow"><span class="sl">/</span>Hipertrofia · 5 días · rodilla en rehab</div>
+  <h1>Rutina <span>EG</span></h1>
+  <div class="sub">Crecimiento muscular con pierna adaptada a terapia física</div>
+  <div class="profile-pills">
+    <span class="pill">Frecuencia <b>2× por músculo</b></span>
+    <span class="pill">Pierna <b>solo máquina</b></span>
+    <span class="pill">Fin de semana <b>libre</b></span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="week">
+    <span class="day-chip on">Lun · Legs</span>
+    <span class="day-chip on">Mar · Push</span>
+    <span class="day-chip on">Mié · Pull</span>
+    <span class="day-chip on">Jue · Upper</span>
+    <span class="day-chip on">Vie · Lower</span>
+    <span class="day-chip off">Sáb · Rest</span>
+    <span class="day-chip off">Dom · Rest</span>
+  </div>
+
+  <!-- ROUTINE -->
+  <div class="sec-head">
+    <div class="sec-num">01</div>
+    <div>
+      <div class="sec-title">El Entrenamiento</div>
+      <div class="sec-sub">Lun–Vie de corrido, descanso el finde · pierna en rehabilitación (protocolo fisio)</div>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:flex-end;margin-bottom:14px;">
+    <button id="toggleAll" onclick="toggleAll()" style="
+      font-family:inherit;font-weight:500;font-size:.92rem;cursor:pointer;
+      background:rgba(255,255,255,.015);border:1px solid var(--line);color:var(--muted);
+      padding:11px 20px;border-radius:100px;transition:all .2s;">
+      Expandir todo
+    </button>
+  </div>
+
+  <!-- DAY 1: LEGS -->
+  <div class="day">
+    <div class="day-top" onclick="toggleDay(this)">
+      <div class="day-tag">D1</div>
+      <div>
+        <div class="day-name">Legs</div>
+        <div class="day-focus">Rehabilitación rodilla · solo máquina · Lunes</div>
+      </div>
+      <div class="day-chevron">▶</div>
+    </div>
+    <div class="day-body"><div>
+    <div class="warmup">
+      <div class="warmup-head">🔥 Calentamiento <span class="t">10–15 min</span></div>
+      <div class="cardio">
+        <div class="cardio-head">🫀 Elige tu cardio de hoy</div>
+        <div class="cardio-opts" data-day="d1">
+          <div class="cardio-opt" data-cardio="eliptica"><div class="ico">🏃</div><div class="lbl">Elíptica</div><div class="chk">✓ Elegido</div></div>
+          <div class="cardio-opt" data-cardio="remo"><div class="ico">🚣</div><div class="lbl">Remo</div><div class="chk">✓ Elegido</div></div>
+          <div class="cardio-opt" data-cardio="caminadora"><div class="ico">🚶</div><div class="lbl">Caminadora atrás</div><div class="chk">✓ Elegido</div></div>
+        </div>
+        <div class="cardio-note" data-note="d1"><b>Caminadora hacia atrás:</b> fortalece la rodilla (cuádriceps/VMO) con bajo impacto. Velocidad baja (1.5–2.5 km/h), agárrate de las barras, pisa con la punta, postura erguida. Consúltalo con la fisio.</div>
+      </div>
+      <ol>
+        <li><b>Elíptica 5–8 min:</b> indicación de la fisio — simula correr sin impacto. Ritmo suave a moderado.</li>
+        <li><b>Movilidad de cadera y tobillo 3 min:</b> círculos de cadera y tobillo, balanceos de pierna suaves <b>en el mismo eje</b> (sin abrir la rodilla).</li>
+        <li><b>Aproximación:</b> 1–2 series muy ligeras del primer ejercicio antes de empezar.</li>
+      </ol>
+    </div>
+    <div class="ex-cards" data-day="d1"></div>
+    </div></div>
+  </div>
+
+  <!-- DAY 2: PUSH -->
+  <div class="day">
+    <div class="day-top" onclick="toggleDay(this)">
+      <div class="day-tag">D2</div>
+      <div>
+        <div class="day-name">Push</div>
+        <div class="day-focus">Pecho · Hombro · Tríceps · Martes</div>
+      </div>
+      <div class="day-chevron">▶</div>
+    </div>
+    <div class="day-body"><div>
+    <div class="warmup">
+      <div class="warmup-head">🔥 Calentamiento <span class="t">10–15 min</span></div>
+      <div class="cardio">
+        <div class="cardio-head">🫀 Elige tu cardio de hoy</div>
+        <div class="cardio-opts" data-day="d2">
+          <div class="cardio-opt" data-cardio="eliptica"><div class="ico">🏃</div><div class="lbl">Elíptica</div><div class="chk">✓ Elegido</div></div>
+          <div class="cardio-opt" data-cardio="remo"><div class="ico">🚣</div><div class="lbl">Remo</div><div class="chk">✓ Elegido</div></div>
+          <div class="cardio-opt" data-cardio="caminadora"><div class="ico">🚶</div><div class="lbl">Caminadora atrás</div><div class="chk">✓ Elegido</div></div>
+        </div>
+        <div class="cardio-note" data-note="d2"><b>Caminadora hacia atrás:</b> fortalece la rodilla (cuádriceps/VMO) con bajo impacto. Velocidad baja (1.5–2.5 km/h), agárrate de las barras, pisa con la punta, postura erguida. Consúltalo con la fisio.</div>
+      </div>
+      <ol>
+        <li><b>Cardio suave 3–5 min:</b> caminadora, elíptica o remo para subir pulsaciones.</li>
+        <li><b>Movilidad de hombro 3 min:</b> círculos de brazos, dislocaciones con banda, rotaciones de hombro.</li>
+        <li><b>Activación 2 min:</b> band pull-aparts o face pulls ligeros para despertar la espalda alta y el hombro.</li>
+        <li><b>Aproximación:</b> 1–2 series ligeras del primer press/jalón antes de las series reales.</li>
+      </ol>
+    </div>
+    <div class="ex-cards" data-day="d2"></div>
+    </div></div>
+  </div>
+
+  <!-- DAY 3: PULL -->
+  <div class="day">
+    <div class="day-top" onclick="toggleDay(this)">
+      <div class="day-tag">D3</div>
+      <div>
+        <div class="day-name">Pull</div>
+        <div class="day-focus">Espalda · Bíceps · Miércoles</div>
+      </div>
+      <div class="day-chevron">▶</div>
+    </div>
+    <div class="day-body"><div>
+    <div class="warmup">
+      <div class="warmup-head">🔥 Calentamiento <span class="t">10–15 min</span></div>
+      <div class="cardio">
+        <div class="cardio-head">🫀 Elige tu cardio de hoy</div>
+        <div class="cardio-opts" data-day="d3">
+          <div class="cardio-opt" data-cardio="eliptica"><div class="ico">🏃</div><div class="lbl">Elíptica</div><div class="chk">✓ Elegido</div></div>
+          <div class="cardio-opt" data-cardio="remo"><div class="ico">🚣</div><div class="lbl">Remo</div><div class="chk">✓ Elegido</div></div>
+          <div class="cardio-opt" data-cardio="caminadora"><div class="ico">🚶</div><div class="lbl">Caminadora atrás</div><div class="chk">✓ Elegido</div></div>
+        </div>
+        <div class="cardio-note" data-note="d3"><b>Caminadora hacia atrás:</b> fortalece la rodilla (cuádriceps/VMO) con bajo impacto. Velocidad baja (1.5–2.5 km/h), agárrate de las barras, pisa con la punta, postura erguida. Consúltalo con la fisio.</div>
+      </div>
+      <ol>
+        <li><b>Cardio suave 3–5 min:</b> caminadora, elíptica o remo para subir pulsaciones.</li>
+        <li><b>Movilidad de hombro 3 min:</b> círculos de brazos, dislocaciones con banda, rotaciones de hombro.</li>
+        <li><b>Activación 2 min:</b> band pull-aparts o face pulls ligeros para despertar la espalda alta y el hombro.</li>
+        <li><b>Aproximación:</b> 1–2 series ligeras del primer press/jalón antes de las series reales.</li>
+      </ol>
+    </div>
+    <div class="ex-cards" data-day="d3"></div>
+    </div></div>
+  </div>
+
+  <!-- DAY 4: UPPER -->
+  <div class="day">
+    <div class="day-top" onclick="toggleDay(this)">
+      <div class="day-tag">D4</div>
+      <div>
+        <div class="day-name">Upper</div>
+        <div class="day-focus">Torso · mayormente en Smith · Jueves</div>
+      </div>
+      <div class="day-chevron">▶</div>
+    </div>
+    <div class="day-body"><div>
+    <div class="warmup">
+      <div class="warmup-head">🔥 Calentamiento <span class="t">10–15 min</span></div>
+      <div class="cardio">
+        <div class="cardio-head">🫀 Elige tu cardio de hoy</div>
+        <div class="cardio-opts" data-day="d4">
+          <div class="cardio-opt" data-cardio="eliptica"><div class="ico">🏃</div><div class="lbl">Elíptica</div><div class="chk">✓ Elegido</div></div>
+          <div class="cardio-opt" data-cardio="remo"><div class="ico">🚣</div><div class="lbl">Remo</div><div class="chk">✓ Elegido</div></div>
+          <div class="cardio-opt" data-cardio="caminadora"><div class="ico">🚶</div><div class="lbl">Caminadora atrás</div><div class="chk">✓ Elegido</div></div>
+        </div>
+        <div class="cardio-note" data-note="d4"><b>Caminadora hacia atrás:</b> fortalece la rodilla (cuádriceps/VMO) con bajo impacto. Velocidad baja (1.5–2.5 km/h), agárrate de las barras, pisa con la punta, postura erguida. Consúltalo con la fisio.</div>
+      </div>
+      <ol>
+        <li><b>Cardio suave 3–5 min:</b> caminadora, elíptica o remo para subir pulsaciones.</li>
+        <li><b>Movilidad de hombro 3 min:</b> círculos de brazos, dislocaciones con banda, rotaciones de hombro.</li>
+        <li><b>Activación 2 min:</b> band pull-aparts o face pulls ligeros para despertar la espalda alta y el hombro.</li>
+        <li><b>Aproximación:</b> 1–2 series ligeras del primer press/jalón antes de las series reales.</li>
+      </ol>
+    </div>
+    <div class="ex-cards" data-day="d4"></div>
+    </div></div>
+  </div>
+
+  <!-- DAY 5: LOWER -->
+  <div class="day">
+    <div class="day-top" onclick="toggleDay(this)">
+      <div class="day-tag">D5</div>
+      <div>
+        <div class="day-name">Lower + Core</div>
+        <div class="day-focus">Rehabilitación rodilla · solo máquina · Viernes</div>
+      </div>
+      <div class="day-chevron">▶</div>
+    </div>
+    <div class="day-body"><div>
+    <div class="warmup">
+      <div class="warmup-head">🔥 Calentamiento <span class="t">10–15 min</span></div>
+      <div class="cardio">
+        <div class="cardio-head">🫀 Elige tu cardio de hoy</div>
+        <div class="cardio-opts" data-day="d5">
+          <div class="cardio-opt" data-cardio="eliptica"><div class="ico">🏃</div><div class="lbl">Elíptica</div><div class="chk">✓ Elegido</div></div>
+          <div class="cardio-opt" data-cardio="remo"><div class="ico">🚣</div><div class="lbl">Remo</div><div class="chk">✓ Elegido</div></div>
+          <div class="cardio-opt" data-cardio="caminadora"><div class="ico">🚶</div><div class="lbl">Caminadora atrás</div><div class="chk">✓ Elegido</div></div>
+        </div>
+        <div class="cardio-note" data-note="d5"><b>Caminadora hacia atrás:</b> fortalece la rodilla (cuádriceps/VMO) con bajo impacto. Velocidad baja (1.5–2.5 km/h), agárrate de las barras, pisa con la punta, postura erguida. Consúltalo con la fisio.</div>
+      </div>
+      <ol>
+        <li><b>Elíptica 5–8 min:</b> indicación de la fisio — simula correr sin impacto. Ritmo suave a moderado.</li>
+        <li><b>Movilidad de cadera y tobillo 3 min:</b> círculos de cadera y tobillo, balanceos suaves <b>en el mismo eje</b> (sin abrir la rodilla).</li>
+        <li><b>Aproximación:</b> 1–2 series muy ligeras del primer ejercicio antes de empezar.</li>
+      </ol>
+    </div>
+    <div class="ex-cards" data-day="d5"></div>
+    </div></div>
+  </div>
+
+  <div class="safari-box" style="margin-top:24px;">
+    <div class="safari-head">
+      <div class="ic" style="background:linear-gradient(180deg,#c98a2a,#e0a63a)">🦵</div>
+      <h4>Rodilla (rótula) · Protocolo de la fisio</h4>
+    </div>
+    <p style="color:var(--text);font-size:.92rem;margin-bottom:16px;">Los días de pierna siguen las indicaciones de <b style="color:var(--white)">terapia física</b> para fortalecer ligamentos y estabilizar la rótula sin cargar la articulación. El objetivo es reconstruir fuerza, no buscar máximos.</p>
+
+    <div style="margin-bottom:16px;">
+      <div style="font-family:inherit;font-weight:700;letter-spacing:.04em;color:var(--good);font-size:1rem;margin-bottom:8px;">✓ Qué hacer</div>
+      <div class="safari-warn" style="border-top:none;padding-top:0;">
+        <div class="w ok"><span class="dot">✓</span><span><b>Solo máquina / peso guiado.</b> Nada de peso libre (sin sentadilla libre ni peso muerto libre). La máquina fija el movimiento y protege la rodilla.</span></div>
+        <div class="w ok"><span class="dot">✓</span><span><b>Más reps, menos peso:</b> 12 a 20 reps, buscando llegar a 20. Si cuesta mucho, al menos 12. <b>Solo 2 series</b> por ejercicio para no mandar tanta carga.</span></div>
+        <div class="w ok"><span class="dot">✓</span><span><b>Doble en la pierna derecha</b> (la de la rótula): donde veas <b style="color:var(--cyan)">2× der.</b>, haz el doble de series en esa pierna para reforzarla. Trabaja cada pierna por separado cuando la máquina lo permita.</span></div>
+        <div class="w ok"><span class="dot">✓</span><span><b>Protocolo 90° (marcado <span style="color:var(--good)">90° · 5s</span>):</b> en la 1ª repetición de cada serie baja con el peso hasta 90° (rodilla en 90°), <b>aguanta 5 segundos</b> ahí, y recién entonces empiezas las reps. Nunca bajes de 90°.</span></div>
+        <div class="w ok"><span class="dot">✓</span><span><b>Calentar en elíptica</b> (simula correr sin impacto) y <b>estirar siempre al terminar</b>, sea día de pierna o de torso.</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-family:inherit;font-weight:700;letter-spacing:.04em;color:var(--warn);font-size:1rem;margin-bottom:8px;">✕ Qué evitar</div>
+      <div class="safari-warn" style="border-top:none;padding-top:0;">
+        <div class="w"><span class="dot">✕</span><span><b>Sentadillas, lunges (zancadas) y búlgaras</b> — fuera por ahora.</span></div>
+        <div class="w"><span class="dot">✕</span><span><b>Nada de impacto</b> (saltos, pliometría, caja) ni correr.</span></div>
+        <div class="w"><span class="dot">✕</span><span><b>No abrir la rodilla ni dejar que "baile":</b> la rodilla va siempre en su mismo eje, alineada con el pie, sin girar hacia adentro ni afuera.</span></div>
+        <div class="w"><span class="dot">✕</span><span><b>No bajar de 90°</b> en ningún ejercicio con carga.</span></div>
+      </div>
+    </div>
+
+    <p style="color:var(--muted);font-size:.86rem;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);"><b style="color:var(--warn)">Importante:</b> este protocolo viene de las indicaciones de la terapeuta. Ante cualquier duda o molestia nueva, consúltalo con ella antes de seguir — ella es quien ajusta según cómo evoluciona la rodilla.</p>
+  </div>
+
+  <!-- RIR -->
+  <div class="sec-head">
+    <div class="sec-num">02</div>
+    <div>
+      <div class="sec-title">¿Qué es el RIR?</div>
+      <div class="sec-sub">La medida que controla cuánto esfuerzo meterle a cada serie</div>
+    </div>
+  </div>
+
+  <div class="rir-box">
+    <div class="rir-title">Reps In Reserve</div>
+    <p class="rir-def">Cuántas repeticiones <b style="color:var(--white)">más</b> podrías hacer al terminar una serie antes de llegar al fallo (no poder hacer ni una más con buena técnica). Es la forma de medir la intensidad con un número concreto en vez de un vago "entrena duro".</p>
+    <div class="rir-scale">
+      <div class="rir-item"><div class="n">RIR 2</div><div class="d">Terminas y aún podrías hacer 2 reps más. Paras ahí.</div></div>
+      <div class="rir-item"><div class="n">RIR 1</div><div class="d">Podrías hacer 1 repetición más. Casi al límite.</div></div>
+      <div class="rir-item"><div class="n">RIR 0</div><div class="d">Fallo total. No te queda ninguna. Diste todo.</div></div>
+    </div>
+    <div class="rir-note">
+      <b>Básicos pesados</b> (banca, sentadilla, peso muerto) → RIR 1–2: dejas margen por seguridad técnica y para no fatigarte de más.<br>
+      <b>Aislamientos</b> (laterales, curls, extensiones) → RIR 0–1: son seguros de llevar al límite y ahí el fallo suma estímulo sin tanto costo.
+    </div>
+  </div>
+
+  <div class="tip blue">
+    <span class="tip-ico">🎯</span>
+    <p><b>Truco para calibrarlo:</b> durante la serie, cuando las reps se pongan difíciles y la barra suba más lento, pregúntate "¿cuántas más podría hacer?". Al principio uno sobrestima cuánto le queda (crees que tienes RIR 2 y en realidad es RIR 4); con unas semanas de práctica se afina. De vez en cuando lleva un aislamiento al fallo real para aprender qué se siente el RIR 0.</p>
+  </div>
+
+  <!-- DELTOID -->
+  <div class="sec-head">
+    <div class="sec-num">03</div>
+    <div>
+      <div class="sec-title">El Hombro, por porciones</div>
+      <div class="sec-sub">El deltoide lateral es lo que más ensancha visualmente</div>
+    </div>
+  </div>
+
+  <div class="delt">
+    <div class="delt-c">
+      <div class="h">Anterior</div>
+      <div class="b">Cubierto por todos los presses. No necesita aislamiento extra.</div>
+      <span class="freq">Días 1 · 4</span>
+    </div>
+    <div class="delt-c">
+      <div class="h">Lateral</div>
+      <div class="b">Elevaciones laterales. Es el que da anchura y prioridad visual.</div>
+      <span class="freq">2× semana</span>
+    </div>
+    <div class="delt-c">
+      <div class="h">Posterior</div>
+      <div class="b">Pec-deck al revés + face pull. Dos mecánicas distintas.</div>
+      <span class="freq">2× semana</span>
+    </div>
+  </div>
+
+  <!-- RULES -->
+  <div class="sec-head">
+    <div class="sec-num">04</div>
+    <div>
+      <div class="sec-title">Reglas · No Negociables</div>
+      <div class="sec-sub">La rutina es solo el 30%. Esto es lo que decide si crece o no</div>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div class="rule">
+      <div class="rule-ico">🍽️</div>
+      <div>
+        <h4>Superávit calórico</h4>
+        <p>Comer <b>~300–500 kcal por encima de mantenimiento</b>. Si la báscula no sube ~0.25–0.5 kg por semana, come más. Es el error #1: no comer suficiente para crecer.</p>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-ico">🥩</div>
+      <div>
+        <h4>Proteína</h4>
+        <p><b>1.6–2.2 g por kg de peso corporal</b> al día, repartida en 3–5 comidas. Es el material con el que se construye el músculo.</p>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-ico">📈</div>
+      <div>
+        <h4>Sobrecarga progresiva</h4>
+        <p>Cada semana intenta <b>añadir peso o 1 repetición</b> en los básicos. Lleva registro. Sin esto, ninguna rutina funciona.</p>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-ico">⏱️</div>
+      <div>
+        <h4>Descanso entre series</h4>
+        <p><b>2–3 min</b> en básicos pesados, <b>60–90 s</b> en aislamientos. No tengas prisa en lo pesado.</p>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-ico">😴</div>
+      <div>
+        <h4>Sueño</h4>
+        <p><b>7–9 horas.</b> A los 19 años el crecimiento y la recuperación dependen muchísimo de esto. El músculo crece descansando, no en el gym.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="sec-head">
+    <div class="sec-num">05</div>
+    <div>
+      <div class="sec-title">Tips · A Tener en Cuenta</div>
+      <div class="sec-sub">Detalles de ejecución que marcan la diferencia</div>
+    </div>
+  </div>
+
+  <div class="tip good">
+    <span class="tip-ico">⏱️</span>
+    <p><b>Protocolo 90° · 5 segundos (prensa y extensión):</b> en la <b>primera repetición</b> de cada serie, baja con el peso hasta que la rodilla quede en 90° (sin pasar de ahí), <b>aguanta 5 segundos</b> en esa posición, y recién entonces arrancas las reps normales. Es la indicación exacta de la fisio para estabilizar la rótula.</p>
+  </div>
+  <div class="tip good">
+    <span class="tip-ico">🦶</span>
+    <p><b>Rodilla en su eje (clave):</b> la rodilla va siempre <b>alineada con el pie</b>, sin abrirse ni girar hacia adentro o afuera — "que no baile", como dijo la fisio. Pies levemente hacia afuera en la prensa, pero la rodilla siguiendo esa misma línea. Nunca bajes de 90°.</p>
+  </div>
+  <div class="tip good">
+    <span class="tip-ico">🔄</span>
+    <p><b>Refuerzo pierna derecha:</b> donde veas <b style="color:var(--cyan)">2× der.</b>, haz el <b>doble de series en la pierna derecha</b> (la de la rótula). Usa máquinas que permitan trabajar una pierna a la vez para poder darle más volumen sin sobrecargar la izquierda.</p>
+  </div>
+  <div class="tip good">
+    <span class="tip-ico">🤸</span>
+    <p><b>Estirar siempre al terminar:</b> indicación de la fisio para <b>todos</b> los días, sea pierna o torso. 5–10 min de estiramiento de los grupos trabajados al final de cada sesión. No lo saltes.</p>
+  </div>
+  <div class="tip good">
+    <span class="tip-ico">✅</span>
+    <p><b>Face pull y pec-deck al revés:</b> peso ligero-moderado y control total. La técnica manda sobre el peso. En el face pull lleva la cuerda hacia la frente/ojos con los codos altos; si cargas mucho, deja de trabajar el hombro posterior.</p>
+  </div>
+  <div class="tip">
+    <span class="tip-ico">⚙️</span>
+    <p><b>Máquina Smith (Día 4):</b> al ser guiada trabaja menos los estabilizadores, pero permite ir pesado con seguridad sin compañero — perfectamente válida para hipertrofia. En el press militar, siéntate para que la barra baje frente a la barbilla, no pegada al cuello.</p>
+  </div>
+  <div class="tip">
+    <span class="tip-ico">🦵</span>
+    <p><b>Dominada asistida:</b> apoya las rodillas o los pies en la plataforma acolchada de la máquina — el peso que pongas es la <b>ayuda</b> que te da (más peso = más fácil). Baja controlado y sube llevando el pecho hacia la barra. A medida que ganes fuerza, <b>reduce la asistencia</b> poco a poco hasta llegar a hacer dominadas libres. Es el camino directo a tu primera dominada.</p>
+  </div>
+  <div class="tip blue">
+    <span class="tip-ico">🎣</span>
+    <p><b>Remo en T:</b> es la barra con discos en la punta (o plataforma con apoyo de pecho) que jalas con agarre en V — <b>no</b> es el remo en máquina de sentarse y jalar los agarres. Espalda recta, jala llevando los codos hacia atrás y aprieta los omóplatos arriba. Grosor de espalda media.</p>
+  </div>
+  <div class="tip">
+    <span class="tip-ico">🏋️</span>
+    <p><b>Remo con apoyo de pecho:</b> recuéstate boca abajo contra el cojín inclinado y jala llevando los codos hacia atrás, apretando los omóplatos. Como el pecho queda apoyado, <b>la espalda baja no carga nada</b> — ideal para entrenar la espalda con seguridad. Deja que los brazos se estiren abajo para un buen rango.</p>
+  </div>
+  <div class="tip good">
+    <span class="tip-ico">🎯</span>
+    <p><b>Meta a mediano plazo:</b> llegar a hacer dominadas libres — de los mejores ejercicios para construir una espalda ancha. El remo invertido y las negativas son el camino para llegar ahí.</p>
+  </div>
+  <div class="tip blue">
+    <span class="tip-ico">🔄</span>
+    <p><b>Rotación de bíceps (Día 3):</b> el curl marcado con <b style="color:var(--warn)">Rotar</b> cámbialo cada 4–6 semanas para no estancarte, manteniendo 3 × 10–12. Ciclo sugerido: <b>1)</b> Curl en polea baja → <b>2)</b> Curl mancuernas alterno → <b>3)</b> Curl concentrado → <b>4)</b> Curl en máquina. Todos sin barra. Cada uno pega al bíceps desde un ángulo distinto y evita que se acostumbre.</p>
+  </div>
+
+  <!-- PROGRESSION -->
+  <div class="sec-head">
+    <div class="sec-num">06</div>
+    <div>
+      <div class="sec-title">Cómo Progresar</div>
+      <div class="sec-sub">La memoria muscular recupera gran parte del músculo en 4–8 semanas</div>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div class="rule">
+      <div class="rule-ico" style="background:linear-gradient(180deg,#2a4a7a,#3a6db0)">1–2</div>
+      <div>
+        <h4>Semanas 1–2</h4>
+        <p>RIR 2–3, peso moderado. Domina la técnica de cada ejercicio antes de cargar fuerte.</p>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-ico" style="background:linear-gradient(180deg,#1b4d8f,#2f7ed8)">3–4</div>
+      <div>
+        <h4>Semanas 3–4</h4>
+        <p>RIR 1–2, empieza a subir cargas. El cuerpo ya se adaptó al movimiento.</p>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-ico" style="background:linear-gradient(180deg,#0f8de0,#48c3ff)">5+</div>
+      <div>
+        <h4>Semana 5 en adelante</h4>
+        <p>Progresión normal: sobrecarga progresiva constante, añadiendo peso o reps cada semana.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOG / RESPALDO -->
+  <div class="sec-head">
+    <div class="sec-num">07</div>
+    <div>
+      <div class="sec-title">Respaldo y Peso Corporal</div>
+      <div class="sec-sub">El registro de cada ejercicio vive en su día · aquí guardas el respaldo</div>
+    </div>
+  </div>
+
+  <p class="log-hint">
+    Las series se registran <b>dentro de cada ejercicio</b> (toca un ejercicio en su día → "Registrar series"). <b style="color:var(--good)">Todo se guarda solo.</b> Aquí exportas un respaldo y llevas tu peso corporal.
+  </p>
+
+  <div class="safari-box">
+    <div class="safari-head">
+      <div class="ic">📱</div>
+      <h4>Cómo usarlo en el iPhone</h4>
+    </div>
+    <ol class="safari-steps">
+      <li>Abre el <b>link de la rutina</b> en <b>Safari</b> desde tu iPhone.</li>
+      <li>Toca el botón <b>Compartir</b> (el cuadro con la flecha ↑) y elige <span class="key">Añadir a pantalla de inicio</span>.</li>
+      <li>Abre la rutina <b>siempre desde ese ícono</b>. Tus datos se guardan solos, aunque cierres y vuelvas otro día.</li>
+      <li>Cada semana (el domingo te sale el aviso) toca <span class="key">Exportar</span> y guarda el archivo o mándatelo por WhatsApp.</li>
+    </ol>
+    <div class="safari-warn">
+      <div class="w ok"><span class="dot">✓</span><span>Ábrelo desde el mismo ícono cada vez y tus datos siempre estarán ahí.</span></div>
+      <div class="w"><span class="dot">✕</span><span><b>No uses pestañas privadas</b> — Safari borra todo al cerrarlas.</span></div>
+      <div class="w"><span class="dot">✕</span><span>No uses <b>"Borrar historial y datos de sitios web"</b> en ajustes de Safari, o se borra el registro (por eso existe el respaldo).</span></div>
+    </div>
+  </div>
+
+  <div class="log-actions">
+    <span class="saved-flag" id="savedFlag">✓ Guardado</span>
+    <button class="log-btn" onclick="exportLog()">⬇ Exportar respaldo</button>
+    <button class="log-btn clear" onclick="clearLog()">Borrar todo</button>
+  </div>
+
+  <p class="log-hint" style="margin-top:20px;">
+    <b>Peso corporal:</b> anótalo 1× por semana (mismo día, en ayunas). Si en 2–3 semanas no sube, es señal de comer más — es el mejor indicador de si el superávit funciona.
+  </p>
+  <div class="log-day" id="bwCard" style="cursor:default;">
+    <div class="log-day-head" style="cursor:default;"><div class="log-badge" style="background:linear-gradient(180deg,#2a4a7a,#3a6db0)">⚖</div><div class="log-name">Peso corporal</div></div>
+    <div class="log-scroll">
+      <table class="log">
+        <thead><tr><th class="ex-col">Semana</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th></tr></thead>
+        <tbody>
+          <tr><td class="ex-col">Peso (kg)</td>
+            <td><input data-k="bw1" placeholder="—"></td>
+            <td><input data-k="bw2" placeholder="—"></td>
+            <td><input data-k="bw3" placeholder="—"></td>
+            <td><input data-k="bw4" placeholder="—"></td>
+            <td><input data-k="bw5" placeholder="—"></td>
+            <td><input data-k="bw6" placeholder="—"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    Rutina basada en ciencia · 5 días · Hipertrofia<br>
+    Registra cada sesión (peso × reps) y supera la semana anterior. Ahí está el secreto.
+  </footer>
+
+</div>
+
+<script>
+  // Todos los días arrancan colapsados excepto el primero
+  document.querySelectorAll('.day').forEach(function(day, i){
+    day.classList.add('collapsed');
+  });
+
+  function toggleDay(topEl){
+    topEl.closest('.day').classList.toggle('collapsed');
+    syncButton();
+  }
+
+  function toggleAll(){
+    var days = document.querySelectorAll('.day');
+    var anyOpen = [].some.call(days, function(d){ return !d.classList.contains('collapsed'); });
+    days.forEach(function(d){
+      if(anyOpen) d.classList.add('collapsed');
+      else d.classList.remove('collapsed');
+    });
+    syncButton();
+  }
+
+  function syncButton(){
+    var days = document.querySelectorAll('.day');
+    var anyOpen = [].some.call(days, function(d){ return !d.classList.contains('collapsed'); });
+    document.getElementById('toggleAll').textContent = anyOpen ? 'Colapsar todo' : 'Expandir todo';
+  }
+
+  syncButton();
+
+  // ---- REGISTRO DE PROGRESO ----
+  // Cada ejercicio: [nombre, nº de series]
+  // ROUTINE: cada día → ejercicios con tip corto + registro integrado
+  var ROUTINE = {
+    "d1":{tag:"D1",name:"Legs",items:[
+      {ex:"Prensa de piernas (guiada)",sets:2,reps:"12–20",badge:"90° · 5s",side:"2× der.",
+        d:"1ª rep: baja a 90°, aguanta 5s, luego sigue. Pies ligeramente afuera, rodilla alineada con el pie.",a:"No bajes de 90°. La rodilla no gira hacia adentro."},
+      {ex:"Extensión de cuádriceps (máquina)",sets:2,reps:"12–20",badge:"90° · 5s",side:"2× der.",
+        d:"1ª rep: sube y aguanta 5s arriba (sin bloquear fuerte). Lento y controlado.",a:"Nada de impulso ni soltar el peso de golpe."},
+      {ex:"Curl femoral sentado (máquina)",sets:2,reps:"12–20",badge:"",side:"2× der.",
+        d:"Baja controlando, aprieta los isquios. Espalda apoyada.",a:"Sin tirón al arrancar. Rango sin dolor en la rodilla."},
+      {ex:"Hip thrust o puente en máquina",sets:2,reps:"12–20",badge:"",side:"",
+        d:"Empuja la cadera arriba, aprieta el glúteo 1s. Barbilla al pecho.",a:"No arquees la espalda baja al subir."},
+      {ex:"Abductores en máquina (controlado)",sets:2,reps:"15–20",badge:"",side:"",
+        d:"Abre controlado, vuelve despacio. Estabiliza cadera y rodilla.",a:"Sin rebotes ni peso excesivo."},
+      {ex:"Elevación de pantorrillas en máquina",sets:2,reps:"15–20",badge:"",side:"",
+        d:"Sube a la punta, aguanta 1s arriba, baja con control.",a:"No rebotes."},
+      {ex:"Estiramiento tren inferior (en casa)",sets:0,reps:"5–10 min",badge:"En casa",side:"",
+        d:"Hazlos en casa con calma, no en el gym — así los haces tranquilo y con conciencia. Cada uno 20–30s, 2–3 veces por pierna, suave y sin dolor.",a:"Nunca fuerces hasta el dolor ni rebotes. La rodilla siempre apuntando al frente, sin girar.",
+        stretch:[
+          {n:"Cuádriceps de pie",t:"Agárrate de algo para equilibrio. Dobla la pierna y toma el tobillo, lleva el talón al glúteo. <b>Rodilla apuntando al suelo, no hacia afuera.</b> Rodillas juntas.",safe:"Mantén la rodilla alineada, sin abrirla. Si molesta la rótula, no jales tan fuerte."},
+          {n:"Isquios tumbado (con toalla/banda)",t:"Acostado, pasa una toalla por la planta del pie y sube la pierna <b>recta</b> hasta sentir estiramiento atrás del muslo.",safe:"Mantén la rodilla estirada pero sin bloquearla de golpe. No arquees la espalda."},
+          {n:"Pantorrilla en pared",t:"Manos en la pared, una pierna atrás recta con el talón en el piso, dobla la de adelante y empuja. Luego repite con la de atrás un poco doblada (sóleo).",safe:"Suave, el talón no despega. Trabaja tobillo sin cargar la rodilla."},
+          {n:"Glúteo/cadera (figura 4)",t:"Sentado o acostado, cruza el tobillo sobre la rodilla contraria formando un 4, y lleva suave hacia el pecho.",safe:"Mueve desde la cadera, la rodilla cruzada queda relajada. No la presiones."},
+          {n:"Flexor de cadera (zancada suave)",t:"Apoyo al lado, un pie adelante en zancada corta, aprieta el glúteo y empuja la cadera adelante. Torso recto.",safe:"Zancada CORTA y sin bajar mucho — solo hasta sentir el estiramiento adelante de la cadera, sin flexionar la rodilla de adelante más de lo cómodo."}
+        ]}
+    ]},
+    "d2":{tag:"D2",name:"Push",items:[
+      {ex:"Press banca con barra",sets:4,reps:"6–8",badge:"",side:"",d:"Baja al pecho con control, codos ~45°. Pies firmes.",a:"No rebotes la barra en el pecho."},
+      {ex:"Press inclinado con mancuernas",sets:4,reps:"8–10",badge:"",side:"",d:"Banco a 30°. Baja hasta estirar el pecho.",a:"No choques las mancuernas ni arquees de más."},
+      {ex:"Press militar con mancuernas",sets:3,reps:"8–10",badge:"",side:"",d:"Sube sin bloquear del todo. Core apretado.",a:"No eches la cabeza atrás ni arquees la lumbar."},
+      {ex:"Aperturas en polea o pec-deck",sets:3,reps:"12–15",badge:"",side:"",d:"Abre y aprieta el pecho. Codo con leve flexión fija.",a:"Nada de impulso: es aislamiento."},
+      {ex:"Elevaciones laterales",sets:4,reps:"12–20",badge:"",side:"",d:"Sube a la altura del hombro, codos un pelín flexionados. Ligero.",a:"No subas con el trapecio ni balancees."},
+      {ex:"Pec-deck al revés",sets:3,reps:"15–20",badge:"Post.",side:"",d:"Abre los brazos atrás, aprieta el hombro posterior. Ligero.",a:"No cargues mucho: pierde el objetivo."},
+      {ex:"Extensión tríceps en polea (cuerda)",sets:3,reps:"10–12",badge:"",side:"",d:"Codos pegados al cuerpo, abre la cuerda abajo.",a:"No muevas los codos adelante."},
+      {ex:"Extensión tríceps sobre cabeza",sets:3,reps:"12–15",badge:"",side:"",d:"Estira arriba, baja detrás de la cabeza con control.",a:"No abras los codos."}
+    ]},
+    "d3":{tag:"D3",name:"Pull",items:[
+      {ex:"Jalón al pecho en polea",sets:4,reps:"8–10",badge:"",side:"",d:"Barra al pecho alto, saca pecho, aprieta la espalda.",a:"No te eches muy atrás ni jales con impulso."},
+      {ex:"Remo con apoyo de pecho",sets:4,reps:"8–10",badge:"",side:"",d:"Pecho en el cojín, codos atrás apretando omóplatos.",a:"Pecho siempre apoyado (protege la espalda baja)."},
+      {ex:"Remo en T (T-bar)",sets:3,reps:"10–12",badge:"",side:"",d:"Barra con discos y agarre en V. Espalda recta, codos atrás.",a:"No es la máquina de sentarse. No redondees la espalda."},
+      {ex:"Pull-over en polea o máquina",sets:3,reps:"12–15",badge:"",side:"",d:"Brazos casi rectos, lleva el peso hacia los muslos.",a:"No flexiones mucho los codos."},
+      {ex:"Face pull",sets:3,reps:"15–20",badge:"Post.",side:"",d:"Cuerda a la cara, codos altos, aprieta atrás. Ligero.",a:"Si cargas mucho, deja de trabajar el hombro."},
+      {ex:"Curl en polea baja",sets:3,reps:"10–12",badge:"Rotar",side:"",d:"Palmas arriba, sube apretando el bíceps. Codos fijos.",a:"No balancees. Rota cada 4–6 sem."},
+      {ex:"Curl inclinado con mancuernas",sets:3,reps:"10–12",badge:"",side:"",d:"Banco inclinado, brazos atrás del cuerpo.",a:"No muevas los hombros adelante."}
+    ]},
+    "d4":{tag:"D4",name:"Upper",items:[
+      {ex:"Press inclinado en Smith",sets:4,reps:"6–8",badge:"",side:"",d:"Banco para que la barra baje a la clavícula/pecho alto.",a:"No bajes al cuello."},
+      {ex:"Dominada asistida (máquina)",sets:4,reps:"8–12",badge:"",side:"",d:"El peso = la ayuda (más peso, más fácil). Pecho a la barra.",a:"Baja la asistencia poco a poco → meta: dominada libre."},
+      {ex:"Remo en polea a una mano",sets:3,reps:"10–12",badge:"",side:"",d:"Jala con un brazo, aprieta la espalda. Tensión constante.",a:"No gires el torso para ayudarte."},
+      {ex:"Press militar en Smith",sets:3,reps:"8–10",badge:"",side:"",d:"Barra baja frente a la barbilla. Respaldo casi vertical.",a:"No pegues la barra al cuello."},
+      {ex:"Elevaciones laterales",sets:4,reps:"12–20",badge:"",side:"",d:"A la altura del hombro, ligero y controlado.",a:"No uses el trapecio ni balancees."},
+      {ex:"Curl martillo",sets:3,reps:"10–12",badge:"",side:"",d:"Palmas enfrentadas (neutro). Braquial y antebrazo.",a:"No balancees el cuerpo."},
+      {ex:"Press cerrado en Smith",sets:3,reps:"8–10",badge:"",side:"",d:"Manos a anchura de hombros, codos pegados. Al pecho bajo.",a:"No abras los codos."}
+    ]},
+    "d5":{tag:"D5",name:"Lower + Core",items:[
+      {ex:"Máquina de peso muerto guiada",sets:2,reps:"12–20",badge:"Probar con cuidado",side:"",d:"Guiada. Bisagra de cadera, espalda recta. Empieza muy ligero.",a:"Si molesta la rodilla o la espalda, para. Probar con cuidado (fisio)."},
+      {ex:"Prensa de piernas (guiada)",sets:2,reps:"12–20",badge:"90° · 5s",side:"2× der.",d:"1ª rep: baja a 90°, aguanta 5s. Pies afuera, rodilla alineada.",a:"No bajes de 90°. Rodilla no gira hacia adentro."},
+      {ex:"Curl femoral sentado (máquina)",sets:2,reps:"12–20",badge:"",side:"2× der.",d:"Baja controlando, aprieta isquios. Espalda apoyada.",a:"Sin tirones. Rango sin dolor."},
+      {ex:"Patada de glúteo en máquina",sets:2,reps:"15–20",badge:"",side:"",d:"Pierna atrás desde la cadera, lo más estirada posible.",a:"No dobles mucho la rodilla; sale de la cadera."},
+      {ex:"Elevación de pantorrillas en máquina",sets:2,reps:"15–20",badge:"",side:"",d:"Sube a la punta, aguanta 1s, baja con control.",a:"No rebotes."},
+      {ex:"Crunch en máquina",sets:3,reps:"12–15",badge:"Core",side:"",d:"Flexiona el abdomen con control, exhala al subir.",a:"No jales con el cuello."},
+      {ex:"Plancha",sets:0,reps:"40–60s",badge:"Core",side:"",d:"Cuerpo recto, core y glúteo apretados.",a:"No dejes caer la cadera."},
+      {ex:"Estiramiento tren inferior (en casa)",sets:0,reps:"5–10 min",badge:"En casa",side:"",
+        d:"Hazlos en casa con calma, no en el gym — así los haces tranquilo y con conciencia. Cada uno 20–30s, 2–3 veces por pierna, suave y sin dolor.",a:"Nunca fuerces hasta el dolor ni rebotes. La rodilla siempre apuntando al frente, sin girar.",
+        stretch:[
+          {n:"Cuádriceps de pie",t:"Agárrate de algo para equilibrio. Dobla la pierna y toma el tobillo, lleva el talón al glúteo. <b>Rodilla apuntando al suelo, no hacia afuera.</b> Rodillas juntas.",safe:"Mantén la rodilla alineada, sin abrirla. Si molesta la rótula, no jales tan fuerte."},
+          {n:"Isquios tumbado (con toalla/banda)",t:"Acostado, pasa una toalla por la planta del pie y sube la pierna <b>recta</b> hasta sentir estiramiento atrás del muslo.",safe:"Mantén la rodilla estirada pero sin bloquearla de golpe. No arquees la espalda."},
+          {n:"Pantorrilla en pared",t:"Manos en la pared, una pierna atrás recta con el talón en el piso, dobla la de adelante y empuja. Luego repite con la de atrás un poco doblada (sóleo).",safe:"Suave, el talón no despega. Trabaja tobillo sin cargar la rodilla."},
+          {n:"Glúteo/cadera (figura 4)",t:"Sentado o acostado, cruza el tobillo sobre la rodilla contraria formando un 4, y lleva suave hacia el pecho.",safe:"Mueve desde la cadera, la rodilla cruzada queda relajada. No la presiones."},
+          {n:"Flexor de cadera (zancada suave)",t:"Apoyo al lado, un pie adelante en zancada corta, aprieta el glúteo y empuja la cadera adelante. Torso recto.",safe:"Zancada CORTA y sin bajar mucho — solo hasta sentir el estiramiento adelante de la cadera, sin flexionar la rodilla de adelante más de lo cómodo."}
+        ]}
+    ]}
+  };
+
+  var STORE_KEY = "rutina_v2";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch(e){ saved = {}; }
+
+  function esc(v){ return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+  function slug(s){ return s.replace(/[^a-z0-9]/gi,'').toLowerCase(); }
+
+  var flag = document.getElementById('savedFlag');
+  var flagTimer;
+  function persist(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch(e){}
+    if(flag){ flag.classList.add('show'); clearTimeout(flagTimer);
+      flagTimer = setTimeout(function(){ flag.classList.remove('show'); }, 1200); }
+  }
+
+  function exKey(day, ex){ return 'ex_'+day+'_'+slug(ex); }
+  function getSets(key){ return (saved[key] && saved[key].sets) ? saved[key].sets : []; }
+  var draft = {};
+
+  // ---- Generar tarjetas de ejercicio dentro de cada día ----
+  function renderStretch(list){
+    var h = '<div class="stretch-list">';
+    list.forEach(function(s,i){
+      h += '<div class="stretch-item">'+
+        '<div class="stretch-n"><span class="stretch-num">'+(i+1)+'</span>'+s.n+'</div>'+
+        '<div class="stretch-how">'+s.t+'</div>'+
+        '<div class="stretch-safe">🛡️ '+s.safe+'</div>'+
+      '</div>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  document.querySelectorAll('.ex-cards').forEach(function(wrap){
+    var day = wrap.dataset.day;
+    var items = ROUTINE[day] ? ROUTINE[day].items : [];
+    var html = '';
+    items.forEach(function(it, i){
+      var key = exKey(day, it.ex);
+      var badge = it.badge ? '<span class="exc-badge '+(it.badge==='Probar con cuidado'?'warn':(/°|Obligat|Core|En casa/.test(it.badge)?'good':'cyan'))+'">'+it.badge+'</span>' : '';
+      var side = it.side ? '<span class="exc-side">'+it.side+'</span>' : '';
+      var reptxt = it.sets>0 ? (it.sets+' × '+it.reps) : it.reps;
+      html += '<div class="exc" data-key="'+key+'" data-n="'+it.sets+'" data-ex="'+esc(it.ex)+'">'+
+        '<div class="exc-head" onclick="toggleExc(this)">'+
+          '<div class="exc-main"><div class="exc-name">'+it.ex+' '+badge+'</div>'+
+            '<div class="exc-meta">'+reptxt+(side?' · ':'')+side+'</div></div>'+
+          (it.sets>0 ? '<div class="exc-prog" data-prog="'+key+'">0/'+it.sets+'</div>' : '<div class="exc-prog soft">—</div>')+
+          '<div class="exc-chev">▼</div>'+
+        '</div>'+
+        '<div class="exc-body"><div class="exc-body-inner">'+
+          '<div class="exc-tips">'+
+            '<div class="exc-tip ok"><b>✓ Hacer:</b> '+it.d+'</div>'+
+            '<div class="exc-tip no"><b>✕ Evitar:</b> '+it.a+'</div>'+
+          '</div>'+
+          (it.stretch ? renderStretch(it.stretch) : '')+
+          (it.sets>0 ? '<div class="exc-reg" data-reg="'+key+'"></div>' : '')+
+        '</div></div>'+
+      '</div>';
+    });
+    wrap.innerHTML = html;
+  });
+
+  window.toggleExc = function(head){
+    var exc = head.closest('.exc');
+    var open = exc.classList.contains('open');
+    if(!open && parseInt(exc.dataset.n,10)>0){
+      // si ya tiene series guardadas, marcar como iniciado
+      if(getSets(exc.dataset.key).length>0) exc.dataset.started='1';
+      renderReg(exc.dataset.key);
+    }
+    exc.classList.toggle('open');
+  };
+
+  function findExc(key){ return document.querySelector('.exc[data-key="'+key+'"]'); }
+
+  function renderReg(key){
+    var exc = findExc(key);
+    if(!exc) return;
+    var nSets = parseInt(exc.dataset.n,10);
+    var reg = exc.querySelector('.exc-reg[data-reg="'+key+'"]');
+    var sets = getSets(key);
+    // progreso en header
+    var prog = exc.querySelector('.exc-prog[data-prog="'+key+'"]');
+    if(prog){ prog.textContent = sets.length+'/'+nSets; prog.classList.toggle('done', sets.length>=nSets); }
+    if(!reg) return;
+    var started = exc.dataset.started === '1';
+    var html = '';
+    // Mostrar botón de inicio sólo si no hay series aún y no se ha iniciado
+    if(sets.length===0 && !started){
+      reg.innerHTML = '<button class="reg-start" onclick="startReg(\''+key+'\')">＋ Registrar series</button>';
+      return;
+    }
+    if(sets.length){
+      html += '<div class="set-chips">';
+      sets.forEach(function(s,i){
+        html += '<span class="set-chip">S'+(i+1)+': '+s.w+'kg × '+s.r+' <span class="x" onclick="delSet(\''+key+'\','+i+')">✕</span></span>';
+      });
+      html += '</div>';
+    }
+    if(sets.length < nSets){
+      var dr = draft[key] || {w:20, r:12};
+      draft[key] = dr;
+      html += '<div class="stepper-wrap">'+
+        '<div class="stepper-title">Serie '+(sets.length+1)+' de '+nSets+'</div>'+
+        '<div class="stepper-row">'+
+          '<div class="stepper"><div class="cap">Peso (kg)</div><div class="ctrl">'+
+            '<button class="step-btn" onclick="bump(\''+key+'\',\'w\',-2.5)">−</button>'+
+            '<div class="val" id="val-w-'+key+'">'+dr.w+'</div>'+
+            '<button class="step-btn" onclick="bump(\''+key+'\',\'w\',2.5)">+</button></div>'+
+            '<div class="fine"><span class="fine-btn" onclick="bump(\''+key+'\',\'w\',-1)">−1</span><span class="fine-btn" onclick="bump(\''+key+'\',\'w\',1)">+1</span></div></div>'+
+          '<div class="stepper"><div class="cap">Reps</div><div class="ctrl">'+
+            '<button class="step-btn" onclick="bump(\''+key+'\',\'r\',-1)">−</button>'+
+            '<div class="val" id="val-r-'+key+'">'+dr.r+'</div>'+
+            '<button class="step-btn" onclick="bump(\''+key+'\',\'r\',1)">+</button></div>'+
+            '<div class="fine"><span class="fine-btn" onclick="bump(\''+key+'\',\'r\',-5)">−5</span><span class="fine-btn" onclick="bump(\''+key+'\',\'r\',5)">+5</span></div></div>'+
+        '</div>'+
+        '<button class="confirm-set" onclick="confirmSet(\''+key+'\')">✓ Guardar serie '+(sets.length+1)+'</button>'+
+      '</div>';
+    } else {
+      html += '<div class="ex-log-complete">✓ Ejercicio completo <span class="re" onclick="resetEx(\''+key+'\')">reiniciar</span></div>';
+    }
+    reg.innerHTML = html;
+  }
+
+  window.startReg = function(key){
+    var exc = findExc(key);
+    exc.dataset.started = '1';
+    renderReg(key);
+  };
+
+  window.bump = function(key, field, delta){
+    var d = draft[key] || {w:20, r:12};
+    d[field] = Math.max(0, Math.round((d[field]+delta)*10)/10);
+    draft[key] = d;
+    var el = document.getElementById('val-'+field+'-'+key);
+    if(el) el.textContent = d[field];
+  };
+  window.confirmSet = function(key){
+    var d = draft[key] || {w:20, r:12};
+    if(!saved[key]) saved[key] = {sets:[]};
+    if(!saved[key].sets) saved[key].sets = [];
+    saved[key].sets.push({w:d.w, r:d.r});
+    persist(); renderReg(key);
+  };
+  window.delSet = function(key, idx){
+    var sets = getSets(key); sets.splice(idx,1); saved[key].sets = sets;
+    persist(); renderReg(key);
+  };
+  window.resetEx = function(key){
+    if(saved[key]) saved[key].sets = []; persist(); renderReg(key);
+  };
+
+  // Colapsar todas las tarjetas de registro por defecto (excepto peso corporal)
+  document.querySelectorAll('.log-day').forEach(function(d){ if(d.id!=='bwCard') d.classList.add('collapsed'); });
+  function toggleLogDay(head){ head.closest('.log-day').classList.toggle('collapsed'); }
+  window.toggleLogDay = toggleLogDay;
+
+  // Peso corporal (sigue con inputs de texto simples)
+  document.querySelectorAll('input[data-k^="bw"]').forEach(function(inp){
+    if(saved[inp.dataset.k]) inp.value = saved[inp.dataset.k];
+  });
+  document.addEventListener('input', function(e){
+    if(e.target.matches('input[data-k^="bw"]')){
+      saved[e.target.dataset.k] = e.target.value.trim();
+      persist();
+    }
+  });
+
+  // ---- SELECTOR DE CARDIO ----
+  document.querySelectorAll('.cardio-opts').forEach(function(grp){
+    var day = grp.dataset.day;
+    var ckey = 'cardio_'+day;
+    var note = document.querySelector('.cardio-note[data-note="'+day+'"]');
+    // restaurar
+    if(saved[ckey]){
+      var sel = grp.querySelector('.cardio-opt[data-cardio="'+saved[ckey]+'"]');
+      if(sel) sel.classList.add('sel');
+      if(saved[ckey]==='caminadora' && note) note.classList.add('show');
+    }
+    grp.querySelectorAll('.cardio-opt').forEach(function(opt){
+      opt.addEventListener('click', function(){
+        grp.querySelectorAll('.cardio-opt').forEach(function(o){ o.classList.remove('sel'); });
+        opt.classList.add('sel');
+        saved[ckey] = opt.dataset.cardio;
+        if(note) note.classList.toggle('show', opt.dataset.cardio==='caminadora');
+        persist();
+      });
+    });
+  });
+
+  // ---- EXPORTAR ----
+  function exportLog(){
+    var lines = [];
+    var d = new Date();
+    lines.push('RUTINA · REGISTRO DE PROGRESO');
+    lines.push('Exportado: ' + d.toLocaleDateString() + ' ' + d.toLocaleTimeString());
+    lines.push('==========================================');
+    lines.push('');
+    var bwRow = [];
+    for(var w=1; w<=6; w++){ bwRow.push('S'+w+': '+(saved['bw'+w]||'—')); }
+    lines.push('PESO CORPORAL (kg)');
+    lines.push('  ' + bwRow.join('   '));
+    lines.push('');
+    Object.keys(logData).forEach(function(dayLabel){
+      lines.push(dayLabel.replace(' · ',' — ').toUpperCase());
+      var cardio = saved['cardio_'+('d'+(dayLabel[1]))];
+      if(cardio) lines.push('  Cardio: '+cardio);
+      logData[dayLabel].forEach(function(exArr){
+        var ex = exArr[0];
+        var sets = getSets(exKey(dayLabel, ex));
+        var str = sets.length ? sets.map(function(s,i){return 'S'+(i+1)+' '+s.w+'kg×'+s.r;}).join('  ') : '—';
+        lines.push('  '+ex);
+        lines.push('    '+str);
+      });
+      lines.push('');
+    });
+    var text = lines.join('\n');
+    var blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'registro-rutina-' + d.getFullYear() + (d.getMonth()+1<10?'0':'') + (d.getMonth()+1) + (d.getDate()<10?'0':'') + d.getDate() + '.txt';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    flag.textContent = '✓ Respaldo descargado';
+    flag.classList.add('show');
+    setTimeout(function(){ flag.classList.remove('show'); flag.textContent='✓ Guardado'; }, 1800);
+    try { localStorage.setItem('rutina_last_export', String(Date.now())); } catch(e){}
+    dismissReminder();
+  }
+  window.exportLog = exportLog;
+
+  function clearLog(){
+    if(!confirm('¿Borrar todo el registro? Esta acción no se puede deshacer.')) return;
+    saved = {};
+    try { localStorage.removeItem(STORE_KEY); } catch(e){}
+    location.reload();
+  }
+  window.clearLog = clearLog;
+
+  // ---- RECORDATORIO SEMANAL (domingo) ----
+  function dismissReminder(){
+    var r = document.getElementById('weekReminder');
+    if(r) r.classList.remove('show');
+    try { localStorage.setItem('rutina_reminder_dismissed', new Date().toDateString()); } catch(e){}
+  }
+  window.dismissReminder = dismissReminder;
+  (function checkReminder(){
+    var now = new Date();
+    // domingo = 0. Mostrar si es domingo o lunes (por si no abrió el domingo)
+    var isWeekEnd = (now.getDay()===0 || now.getDay()===1);
+    if(!isWeekEnd) return;
+    var dismissed = '';
+    try { dismissed = localStorage.getItem('rutina_reminder_dismissed')||''; } catch(e){}
+    if(dismissed === now.toDateString()) return; // ya lo descartó hoy
+    var r = document.getElementById('weekReminder');
+    if(r) r.classList.add('show');
+  })();
+</script>
+</body>
+</html>
